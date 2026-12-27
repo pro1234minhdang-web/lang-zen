@@ -1,0 +1,15 @@
+{
+  "blender": "5.2.6 LTS",
+  "triangles": {
+    "Portal": 3036,
+    "Leaf": 1852,
+    "Window": 2344,
+    "Column": 1144,
+    "Brace": 584,
+    "Finial": 1860,
+    "Chair": 1464,
+    "Settle": 3168,
+    "Planter": 2304
+  },
+  "format": "GLB +Y up, UV0, named PBR materials"
+}

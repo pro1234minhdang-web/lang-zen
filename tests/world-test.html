@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World test harness</title>
+    <link rel="stylesheet" href="/src/fonts.css" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #060a25; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script type="module">
+      import * as THREE from 'three';
+      import '/src/fonts.css';
+      import { createWorld } from '/src/scene/world.ts';
+      import { SPOTS } from '/src/spots.ts';
+
+      try {
+        await Promise.race([
+          Promise.all([
+            document.fonts.load('700 80px "Cormorant Garamond"', 'Làng Hương'),
+            document.fonts.load('600 40px "Cormorant Garamond"', 'Làng Hương'),
+          ]),
+          new Promise((r) => setTimeout(r, 2500)),
+        ]);
+      } catch (e) {}
+
+      const q = new URLSearchParams(location.search);
+      const canvas = document.getElementById('c');
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        preserveDrawingBuffer: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(Number(q.get('dpr') || 1));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = Number(q.get('exposure') || 1.08);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+
+      const lowPower = q.get('quality') === 'low';
+      const t0 = performance.now();
+      const world = createWorld(renderer, { lowPower, reducedMotion: q.get('reduce') === '1' });
+      const buildMs = performance.now() - t0;
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 560);
+      const target = new THREE.Vector3();
+
+      function setSpot(id) {
+        const s = SPOTS.find((x) => x.id === id) || SPOTS[0];
+        camera.position.set(...s.position);
+        camera.fov = s.fov;
+        camera.updateProjectionMatrix();
+        target.set(...s.target);
+        camera.lookAt(target);
+      }
+      function render() {
+        world.setViewport(renderer.domElement.height, camera.fov, renderer.getPixelRatio());
+        if (window.BLOOM) {
+          window.BLOOM.render();
+        } else {
+          renderer.render(world.scene, camera);
+        }
+      }
+      window.test = { world, camera, renderer, setSpot, render, THREE, buildMs };
+      setSpot(q.get('spot') || 'courtyard');
+      world.update(Number(q.get('time') || 1.2), 0.016);
+      render();
+      window.READY = true;
+    </script>
+  </body>
+</html>

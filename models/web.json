@@ -1,0 +1,37 @@
+{
+  "root": "Joinery",
+  "sections": {
+    "Portal": 18000,
+    "Leaf": 9000,
+    "Finial": 8500,
+    "Window": 9000,
+    "Column": 4500,
+    "Chair": 6000,
+    "Brace": 3500,
+    "Settle": 5200,
+    "Planter": 4000
+  },
+  "materials": [
+    "teak",
+    "red",
+    "gold",
+    "jade",
+    "blue"
+  ],
+  "lighting": "Runtime village light, no baked lighting",
+  "camera": {
+    "pos": [
+      6,
+      2,
+      -0.8
+    ],
+    "look": [
+      12.6,
+      2,
+      -0.8
+    ]
+  },
+  "web": "src/scene/joinery.glb",
+  "source": "models/Joinery.blend",
+  "mobile": "Shared mesh library. Animated lamps and moving characters handled by the application."
+}

@@ -1,0 +1,31 @@
+{
+  "bytes": 338480,
+  "blender": "5.2.6 LTS",
+  "Case": {
+    "dimensions_mm": [
+      208.0,
+      89.31,
+      148.75
+    ],
+    "faces": 7168,
+    "vertices": 3704
+  },
+  "Clasp": {
+    "dimensions_mm": [
+      200.2,
+      64.99,
+      125.1
+    ],
+    "faces": 2168,
+    "vertices": 1127
+  },
+  "Brocade": {
+    "dimensions_mm": [
+      172.6,
+      79.54,
+      87.7
+    ],
+    "faces": 3168,
+    "vertices": 1666
+  }
+}

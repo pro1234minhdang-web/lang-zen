@@ -1,0 +1,121 @@
+/* Story presentation: the conversation framing controller lives in story.ts and
+   eases the camera toward the speaker. These rules style its one HUD control,
+   the "skip the camera move" button, in the same lacquer-and-gold language as
+   the dialogue card. */
+
+.rpg-skip {
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 150, 0.3);
+  background: rgba(255, 244, 224, 0.06);
+  color: rgba(255, 240, 220, 0.86);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.rpg-skip:hover {
+  background: rgba(255, 196, 77, 0.16);
+  border-color: rgba(255, 196, 77, 0.6);
+  color: var(--gold-soft);
+}
+
+.rpg-skip:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+.rpg-skip[hidden] {
+  display: none;
+}
+
+/* Both controls carry an auto left margin on their own; when the skip control
+   is visible keep the pair grouped at the right edge instead of spreading. */
+.rpg-skip:not([hidden]) + .rpg-close {
+  margin-left: 0;
+}
+
+@media (max-width: 420px) {
+  .rpg-dialog__head {
+    gap: 10px;
+  }
+  .rpg-skip {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpg-skip {
+    transition: none;
+  }
+}
+
+/* Framed scenes leave the face and hands in clear view over a low lacquer rail. */
+.rpg-dialog-layer.is-framed {
+  place-items:end center;
+  padding:10px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:linear-gradient(transparent 43%,rgba(20,8,17,.14) 59%,rgba(10,8,20,.81));
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  overflow:hidden;
+}
+.is-framed .rpg-dialog {
+  width:min(890px,100%);
+  max-height:53dvh;
+  padding:14px 23px 17px;
+  border-radius:19px;
+  border:1px solid #c09b67;
+  background:radial-gradient(ellipse at top left,#49202b,transparent 52%),linear-gradient(145deg,#261624fa,#100e1bfc);
+  box-shadow:inset 0 0 0 4px #ffca7011,0 12px 25px #0d061a80;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.is-framed .rpg-dialog__head {margin:0 0 8px;gap:11px}
+.is-framed .rpg-seal {width:44px;height:44px;font-size:21px;border-radius:50%}
+.is-framed .rpg-dialog__who {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
+.is-framed .rpg-dialog__role {color:#ffce87;line-height:1.4;letter-spacing:.075em}
+.is-framed .rpg-dialog__text {color:#fff4e1;font-size:16px;line-height:1.5}
+.is-framed .rpg-dialog__meta {
+  display:flex;gap:5px 22px;flex-wrap:wrap;background:none;margin:6px 0 0;
+  padding:0;border:0;
+}
+.is-framed .rpg-dialog__metaitem {color:#ffdaa3;padding-left:14px}
+.is-framed .rpg-dialog__choices {flex-direction:row;flex-wrap:wrap;margin-top:12px}
+.is-framed .rpg-btn {width:auto;flex:1 1 200px;padding:10px 14px;min-height:46px;text-align:center;font-size:15px}
+.is-framed .rpg-close {width:44px;height:44px;font-size:24px;color:#fff4d8}
+.is-framed .rpg-skip {min-height:44px;color:#fff4d8;font-size:13px}
+.is-framed button:focus-visible {outline:2px solid #fff1c9;outline-offset:3px}
+@media (max-width:660px), (max-height:620px) {
+  .is-framed .rpg-dialog {padding:12px 14px;max-height:55dvh;border-radius:14px}
+  .is-framed .rpg-dialog__head {gap:8px}
+  .is-framed .rpg-dialog__speaker {font-size:21px}
+  .is-framed .rpg-dialog__who {display:grid}
+  .is-framed .rpg-dialog__role {font-size:10px;letter-spacing:.04em}
+  .is-framed .rpg-skip {font-size:12px;white-space:normal;width:92px;padding:2px 6px;border-radius:13px}
+  .is-framed .rpg-dialog__text {font-size:15px;line-height:1.45}
+  .is-framed .rpg-dialog__choices {gap:8px}
+  .is-framed .rpg-btn {font-size:14px;padding:8px;flex-basis:125px}
+  .is-framed .rpg-dialog__meta {column-gap:14px}
+}
+@media (max-width:405px), (max-height:540px) {
+  .is-framed .rpg-seal {display:none}
+}
+@media (max-height:540px) and (min-aspect-ratio:13/10) {
+  .rpg-dialog-layer.is-framed {
+    place-items:center end;
+    padding-block:8px;
+    background:linear-gradient(to right,transparent 35%,rgba(10,8,20,.75));
+  }
+  .is-framed .rpg-dialog {width:50%;max-height:calc(100dvh - 16px)}
+  .is-framed .rpg-dialog__text {font-size:14px}
+}

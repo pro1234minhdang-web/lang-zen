@@ -1,0 +1,110 @@
+[
+  {
+    "path": ".scratch/scans/food_pomegranate_01/textures/food_pomegranate_01_rough_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_pomegranate_01/food_pomegranate_01_rough_1k.jpg",
+    "size": 154956,
+    "hash": "24b9aba6a3d4b8b262a4612937450529"
+  },
+  {
+    "path": ".scratch/scans/food_pomegranate_01/textures/food_pomegranate_01_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_pomegranate_01/food_pomegranate_01_diff_1k.jpg",
+    "size": 164205,
+    "hash": "a1775d44f6e38487fbe0c0ad89c6f766"
+  },
+  {
+    "path": ".scratch/scans/food_pomegranate_01/food_pomegranate_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/food_pomegranate_01/food_pomegranate_01.bin",
+    "size": 195828,
+    "hash": "9cada4f5f04b70cb224de5f027ce1c6b"
+  },
+  {
+    "path": ".scratch/scans/food_pomegranate_01/textures/food_pomegranate_01_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/food_pomegranate_01/food_pomegranate_01_nor_gl_1k.jpg",
+    "size": 93096,
+    "hash": "55f2e1762133bafd5fc4f68db20d7e83"
+  },
+  {
+    "path": ".scratch/scans/food_pomegranate_01/food_pomegranate_01.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/food_pomegranate_01/food_pomegranate_01_1k.gltf",
+    "size": 2761,
+    "hash": "09a7ca6cb1d8754ce5bbb713d9aefc8e"
+  },
+  {
+    "path": ".scratch/scans/lemon/textures/lemon_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lemon/lemon_nor_gl_1k.jpg",
+    "size": 900796,
+    "hash": "967ac253c8a1bc3623f1ebac3c7e543a"
+  },
+  {
+    "path": ".scratch/scans/lemon/textures/lemon_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lemon/lemon_arm_1k.jpg",
+    "size": 441578,
+    "hash": "53c105e1a00b864cd0d41fa488f48a1a"
+  },
+  {
+    "path": ".scratch/scans/lemon/textures/lemon_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/lemon/lemon_diff_1k.jpg",
+    "size": 410970,
+    "hash": "86c47e7daf0f9ba4aa0563be6cb7297c"
+  },
+  {
+    "path": ".scratch/scans/lemon/lemon.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/lemon/lemon.bin",
+    "size": 95464,
+    "hash": "357973be23fd9b4bcf2a212ef30ecc31"
+  },
+  {
+    "path": ".scratch/scans/lemon/lemon.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/lemon/lemon_1k.gltf",
+    "size": 3036,
+    "hash": "79ad40158b71f7d08d7dcc4efc060468"
+  },
+  {
+    "path": ".scratch/scans/tree_bark_03/Diffuse.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_diff_1k.jpg",
+    "size": 1046404,
+    "hash": "7f09750a7529c52977f79dae90f1d713"
+  },
+  {
+    "path": ".scratch/scans/tree_bark_03/nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_nor_gl_1k.jpg",
+    "size": 1255491,
+    "hash": "1cd06150599a6202807f71f34ce8fe41"
+  },
+  {
+    "path": ".scratch/scans/tree_bark_03/Rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_rough_1k.jpg",
+    "size": 464563,
+    "hash": "47a0470b02a4aa3f73b9a88dd75e77f0"
+  },
+  {
+    "path": ".scratch/scans/tree_bark_03/Displacement.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/tree_bark_03/tree_bark_03_disp_1k.jpg",
+    "size": 350805,
+    "hash": "79ee79c012bd010c8a3faad0bbc2a63f"
+  },
+  {
+    "path": ".scratch/scans/forest_ground_04/Diffuse.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
+    "size": 1113899,
+    "hash": "6ad9df4d731a238299806f739a26af83"
+  },
+  {
+    "path": ".scratch/scans/forest_ground_04/nor_gl.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_nor_gl_1k.jpg",
+    "size": 1326812,
+    "hash": "a010a0802c2d9a930c6f00d3b1f196d2"
+  },
+  {
+    "path": ".scratch/scans/forest_ground_04/Rough.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_rough_1k.jpg",
+    "size": 627507,
+    "hash": "b5c7ba5c16f00261e9a765d52cf7e0ac"
+  },
+  {
+    "path": ".scratch/scans/forest_ground_04/Displacement.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_disp_1k.jpg",
+    "size": 223545,
+    "hash": "bc4bc69e809d50f2a662f5a48bd2a2aa"
+  }
+]

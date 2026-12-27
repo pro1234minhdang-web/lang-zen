@@ -1,0 +1,9 @@
+{
+  "triangles": 3048,
+  "clips": [
+    "LiftFlap",
+    "ReadLetter"
+  ],
+  "bytes": 228356,
+  "blender": "5.2.6 LTS"
+}

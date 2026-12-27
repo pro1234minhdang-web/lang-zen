@@ -1,0 +1,21 @@
+{
+  "name": "lang-zen-tet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Làng Zen — an interactive 3D Vietnamese village at Tết.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.6"
+  }
+}

@@ -1,0 +1,281 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#060a25" />
+    <meta
+      name="description"
+      content="Làng Zen — dạo một vòng Tết Việt giữa đêm ba mươi: sân mai, cổng làng, chợ Tết, cầu nguyệt, đồng lúa và khoảnh khắc giao thừa."
+    />
+    <title>Làng Zen — Tết Việt sum vầy</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tour">Bỏ qua phần giới thiệu</a>
+    <h1 class="sr-only">Làng Zen — Tết Việt sum vầy</h1>
+
+    <div id="stage" class="stage">
+      <canvas id="scene" tabindex="-1" role="img" aria-label="Khung cảnh 3D làng Zen đêm Giao thừa"></canvas>
+    </div>
+
+    <div id="hud" class="hud">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand__seal" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="62" height="62" rx="15" fill="#9e1c20" />
+            <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#ffc44d" stroke-opacity=".6" stroke-width="1.5" />
+            <rect x="5.5" y="5.5" width="53" height="53" rx="11" fill="none" stroke="#ffe4a3" stroke-opacity=".3" stroke-width="1" />
+            <g transform="translate(32 31)" fill="#ffc44d">
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(72)" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(144)" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(216)" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(288)" />
+            </g>
+            <circle cx="32" cy="31" r="4.8" fill="#9e1c20" />
+            <circle cx="32" cy="31" r="2.4" fill="#ffe4a3" />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Làng Zen</span>
+            <span class="brand__sub">Tết Việt · sum vầy</span>
+          </span>
+        </div>
+
+        <div class="moment">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M20.4 14.6A8.4 8.4 0 0 1 9.4 3.6a8.4 8.4 0 1 0 11 11Z" fill="currentColor" />
+          </svg>
+          <span>Đêm ba mươi · <em>Tết</em></span>
+        </div>
+
+        <div class="tools" role="group" aria-label="Điều khiển trải nghiệm">
+          <button id="btn-explore" class="tool tool--label" type="button" aria-label="Dạo cảnh — vào làng ngắm Tết, hái lì xì và trò chuyện cùng dân làng" title="Dạo cảnh trong làng · G">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="4" y="3.5" width="16" height="17" rx="3" />
+              <path d="M4.8 7.4h14.4M12 7.8v4.6" />
+              <circle cx="12" cy="13.6" r="2.7" />
+              <path d="M9.6 17.4h4.8" />
+            </svg>
+            <span class="tool__label">Dạo cảnh</span>
+          </button>
+
+          <button id="btn-freecam" class="tool" type="button" aria-pressed="false" aria-label="Bật camera bay tự do" title="Camera bay tự do · C">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M3.5 12.5 20.5 4l-5.2 16-3.3-6.2-8.5-1.3Z" />
+              <path d="M12 13.8 20.5 4" />
+            </svg>
+          </button>
+
+          <button id="btn-guide" class="tool" type="button" aria-label="Mở cẩm nang đi làng" title="Cẩm nang đi làng · ?" aria-haspopup="dialog">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 6.4C10.3 5.2 8.2 4.7 5.5 4.8v12.4c2.7-.1 4.8.4 6.5 1.6 1.7-1.2 3.8-1.7 6.5-1.6V4.8c-2.7-.1-4.8.4-6.5 1.6Z" />
+              <path d="M12 6.4v12.4" />
+              <path d="M8.3 8.7c.8 0 1.4.2 2 .5M8.3 11.6c.8 0 1.4.2 2 .5M13.8 9.2c.6-.3 1.2-.5 2-.5M13.8 12.1c.6-.3 1.2-.5 2-.5" />
+            </svg>
+          </button>
+
+          <button id="btn-sound" class="tool" type="button" aria-pressed="false" aria-label="Bật nhạc làng" title="Bật nhạc làng">
+            <svg class="icon icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 9.5v5h3.4l4.1 3.4V6.1L7.4 9.5H4Z" />
+              <path d="M15 9.2a4 4 0 0 1 0 5.6" />
+              <path d="M17.7 6.6a7.8 7.8 0 0 1 0 10.8" />
+            </svg>
+            <svg class="icon icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 9.5v5h3.4l4.1 3.4V6.1L7.4 9.5H4Z" />
+              <path d="M15.6 9.6l5 4.8M20.6 9.6l-5 4.8" />
+            </svg>
+          </button>
+
+          <button id="btn-fireworks" class="tool" type="button" aria-label="Thắp pháo hoa" title="Thắp pháo hoa">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="1.7" />
+              <path d="M12 3v3.1M12 17.9V21M3 12h3.1M17.9 12H21M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2" />
+            </svg>
+          </button>
+
+          <button id="btn-photo" class="tool" type="button" aria-label="Mở chế độ chụp ảnh" title="Chụp ảnh">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="7" width="18" height="13" rx="2.4" />
+              <path d="M8.8 7l1.3-2.2h3.8L15.2 7" />
+              <circle cx="12" cy="13.2" r="3.4" />
+            </svg>
+          </button>
+
+          <button id="btn-fullscreen" class="tool" type="button" aria-label="Bật toàn màn hình" title="Toàn màn hình">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <aside id="story" class="story" aria-label="Câu chuyện địa danh">
+        <div class="story__head">
+          <span id="landmark-index" class="story__index">01</span>
+          <span class="story__rule" aria-hidden="true"></span>
+          <span id="landmark-kicker" class="story__kicker">Sân đình</span>
+        </div>
+        <h2 id="storyTitle" class="story__title">Mùa xuân gọi nắng về trên cành mai</h2>
+        <p id="landmark-desc" class="story__desc">Giữa sân đình, cây mai cổ bung nở vàng rực dưới muôn ngọn đèn. Tiếng cười, mùi bánh chưng và hương trầm quyện vào nhau — Tết bắt đầu từ đây.</p>
+        <div class="story__foot">
+          <ul id="landmark-meta" class="story__meta" aria-label="Điểm nhấn"></ul>
+          <div class="story__nav">
+            <button id="btn-prev" class="story__arrow" type="button" aria-label="Điểm trước">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M14.5 5.5 8 12l6.5 6.5" />
+              </svg>
+            </button>
+            <button id="btn-next" class="story__arrow" type="button" aria-label="Điểm tiếp theo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M9.5 5.5 16 12l-6.5 6.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <nav id="tour" class="tour" aria-label="Hành trình khám phá làng">
+        <span class="tour__caption" aria-hidden="true">Dạo bước</span>
+        <ol id="tour-list" class="tour__list"></ol>
+      </nav>
+
+      <div id="hint" class="hint">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="7" y="3" width="10" height="18" rx="5" />
+          <path d="M12 7v3.4" />
+        </svg>
+        <span>Kéo để xoay · Cuộn để đến gần · Chạm vào địa danh để bước tới</span>
+      </div>
+
+      <div id="freecam-hint" role="note" aria-label="Điều khiển camera bay tự do">
+        <strong>Bay tự do</strong>
+        <span class="flight-help">Kéo để nhìn · Giữ nút để bay</span>
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> bay · <kbd>Q</kbd><kbd>E</kbd> lên xuống · <kbd>Shift</kbd> tăng tốc</span>
+        <span>Kéo chuột để nhìn · Cuộn để đổi tốc độ · <kbd>C</kbd> hoặc <kbd>Esc</kbd> quay lại</span>
+      </div>
+    </div>
+
+    <div id="flight-pad" role="group" aria-label="Điều khiển bay">
+      <div>
+        <button type="button" data-flight="KeyW">Tiến</button>
+        <button type="button" data-flight="KeyS">Lùi</button>
+      </div>
+      <div>
+        <button type="button" data-flight="KeyE">Lên</button>
+        <button type="button" data-flight="KeyQ">Xuống</button>
+      </div>
+    </div>
+
+    <div id="cursor-tip" class="cursor-tip" aria-hidden="true"></div>
+
+    <div id="photo-ui" class="photo" hidden>
+      <div class="photo__top">
+        <span class="photo__badge">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="7" width="18" height="13" rx="2.4" />
+            <path d="M8.8 7l1.3-2.2h3.8L15.2 7" />
+            <circle cx="12" cy="13.2" r="3.4" />
+          </svg>
+          Chế độ chụp ảnh
+        </span>
+        <button id="photo-close" class="btn-ghost" type="button">Thoát</button>
+      </div>
+
+      <div class="photo__stage">
+        <div id="photo-frame" class="photo-frame" data-ratio="16:9">
+          <div class="photo__grid" aria-hidden="true"></div>
+          <span class="photo__corner photo__corner--tl" aria-hidden="true"></span>
+          <span class="photo__corner photo__corner--tr" aria-hidden="true"></span>
+          <span class="photo__corner photo__corner--bl" aria-hidden="true"></span>
+          <span class="photo__corner photo__corner--br" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div id="photo-controls" class="photo__controls">
+        <div class="ratios" role="group" aria-label="Tỷ lệ ảnh">
+          <button class="ratio-btn" type="button" data-ratio="16:9" aria-pressed="true">16:9</button>
+          <button class="ratio-btn" type="button" data-ratio="4:5" aria-pressed="false">4:5</button>
+          <button class="ratio-btn" type="button" data-ratio="1:1" aria-pressed="false">1:1</button>
+        </div>
+        <button id="shutter" class="shutter" type="button" aria-label="Chụp ảnh">
+          <span class="shutter__ring"></span>
+        </button>
+        <p class="photo__note">Ảnh được lưu ngay trên thiết bị của bạn</p>
+      </div>
+
+      <div id="photo-result" class="photo-result" hidden>
+        <div class="photo-result__card">
+          <div class="photo-result__head">
+            <span class="photo-result__kicker">Ảnh vừa chụp</span>
+            <h2 class="photo-result__title">Một khoảnh khắc làng Zen</h2>
+          </div>
+          <img id="photo-preview" class="photo-result__img" alt="Ảnh chụp khung cảnh làng Zen" />
+          <div class="photo-result__actions">
+            <a id="photo-download" class="btn-primary" href="#" download="lang-zen-tet.png">Tải ảnh</a>
+            <button id="photo-retake" class="btn-ghost" type="button">Chụp lại</button>
+            <button id="photo-done" class="btn-ghost" type="button">Xong</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="loading" class="loading" role="status" aria-live="polite">
+      <div class="loading__inner">
+        <div class="loading__ring" aria-hidden="true">
+          <svg class="loading__blossom" viewBox="0 0 64 64" width="78" height="78">
+            <rect x="1" y="1" width="62" height="62" rx="15" fill="#9e1c20" />
+            <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#ffc44d" stroke-opacity=".6" stroke-width="1.5" />
+            <rect x="5.5" y="5.5" width="53" height="53" rx="11" fill="none" stroke="#ffe4a3" stroke-opacity=".3" stroke-width="1" />
+            <g transform="translate(32 31)" fill="#ffc44d">
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(72)" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(144)" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(216)" />
+              <ellipse cx="0" cy="-11" rx="6.4" ry="10" transform="rotate(288)" />
+            </g>
+            <circle cx="32" cy="31" r="4.8" fill="#9e1c20" />
+            <circle cx="32" cy="31" r="2.4" fill="#ffe4a3" />
+          </svg>
+        </div>
+        <div class="loading__lockup">
+          <p class="loading__brand">Làng Zen</p>
+          <p class="loading__sub">Tết Việt · sum vầy</p>
+        </div>
+        <p id="loading-text" class="loading__text">Đang thắp đèn cho làng…</p>
+        <div class="loading__bar" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section id="error" class="error" role="alert" tabindex="-1" hidden>
+      <div class="error__inner">
+        <span class="error__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 2.6v2.2" />
+            <path d="M9.2 4.8h5.6" />
+            <path d="M7.6 8.4h8.8" />
+            <rect x="7.6" y="8.4" width="8.8" height="9.6" rx="3.2" />
+            <path d="M10.6 8.4v9.6M13.4 8.4v9.6" />
+            <path d="M9.8 18h4.4" />
+            <path d="M12 18v2.6" />
+            <path d="M11 20.6h2" />
+          </svg>
+        </span>
+        <h1 class="error__title">Làng Zen chưa kịp mở cổng</h1>
+        <p id="error-text" class="error__text">Khung cảnh chưa kịp mở ra. Hãy thử tải lại trang — nếu vẫn gặp lỗi, hãy bật tăng tốc phần cứng trong trình duyệt.</p>
+        <button id="btn-retry" class="btn-primary" type="button">Thử lại</button>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="noscript">
+        <p>Làng Zen cần JavaScript để thắp đèn và mở cổng làng.<br />Hãy bật JavaScript trong trình duyệt rồi tải lại trang.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

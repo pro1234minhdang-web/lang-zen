@@ -1,0 +1,29 @@
+{
+  "bones": [
+    "Wrist",
+    "Index_1",
+    "Index_2",
+    "Index_3",
+    "Little_1",
+    "Little_2",
+    "Little_3",
+    "Middle_1",
+    "Middle_2",
+    "Middle_3",
+    "Ring_1",
+    "Ring_2",
+    "Ring_3",
+    "Thumb_1",
+    "Thumb_2",
+    "Thumb_3"
+  ],
+  "triangles": 8408,
+  "crowd": 2132,
+  "keys": [
+    "Basis",
+    "Present",
+    "Carry"
+  ],
+  "bytes": 632524,
+  "blender": "5.2.6 LTS"
+}

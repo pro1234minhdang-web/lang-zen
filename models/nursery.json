@@ -1,0 +1,51 @@
+{
+  "Bach_0": {
+    "triangles": 4496,
+    "vertices": 3346
+  },
+  "Bach_1": {
+    "triangles": 476,
+    "vertices": 463
+  },
+  "Bach_2": {
+    "triangles": 86,
+    "vertices": 103
+  },
+  "DaiDoa_0": {
+    "triangles": 6120,
+    "vertices": 4506
+  },
+  "DaiDoa_1": {
+    "triangles": 476,
+    "vertices": 463
+  },
+  "DaiDoa_2": {
+    "triangles": 86,
+    "vertices": 103
+  },
+  "DongTien_0": {
+    "triangles": 3430,
+    "vertices": 2805
+  },
+  "DongTien_1": {
+    "triangles": 414,
+    "vertices": 409
+  },
+  "DongTien_2": {
+    "triangles": 86,
+    "vertices": 103
+  },
+  "Hong_0": {
+    "triangles": 4664,
+    "vertices": 3466
+  },
+  "Hong_1": {
+    "triangles": 476,
+    "vertices": 463
+  },
+  "Hong_2": {
+    "triangles": 86,
+    "vertices": 103
+  },
+  "bytes": 789748
+}
